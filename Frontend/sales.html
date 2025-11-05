@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sales</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module">
+    import { getData } from './api.js';
+
+    async function loadSales() {
+      const sales = await getData('/sales');
+      document.getElementById("tbody").innerHTML = sales.map(s => `
+        <tr>
+          <td>${s.id}</td>
+          <td>${s.customerName}</td>
+          <td>${s.invoiceNumber}</td>
+          <td>${new Date(s.salesDate).toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+    loadSales();
+  </script>
+</head>
+<body>
+
+<h1>Sales</h1>
+<a href="index.html">← Back</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Customer</th><th>Invoice</th><th>Date</th>
+    </tr>
+  </thead>
+  <tbody id="tbody"></tbody>
+</table>
+
+</body>
+</html>

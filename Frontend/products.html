@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module">
+    import { getData } from './api.js';
+
+    async function loadProducts() {
+      const products = await getData('/products');
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td>${p.name}</td>
+          <td>${p.description ?? '-'}</td>
+          <td>${p.unitPrice}</td>
+        </tr>
+      `).join('');
+    }
+    loadProducts();
+  </script>
+</head>
+<body>
+
+<h1>Products</h1>
+<a href="index.html">← Back</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Description</th><th>Price</th>
+    </tr>
+  </thead>
+  <tbody id="tbody"></tbody>
+</table>
+
+</body>
+</html>

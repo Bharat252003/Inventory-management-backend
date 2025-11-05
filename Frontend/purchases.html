@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Purchases</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module">
+    import { getData } from './api.js';
+
+    async function loadPurchases() {
+      const purchases = await getData('/purchase');
+      document.getElementById("tbody").innerHTML = purchases.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td>${p.supplierName}</td>
+          <td>${p.invoiceNumber}</td>
+          <td>${new Date(p.purchaseDate).toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+    loadPurchases();
+  </script>
+</head>
+<body>
+
+<h1>Purchases</h1>
+<a href="index.html">← Back</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Supplier</th><th>Invoice</th><th>Date</th>
+    </tr>
+  </thead>
+  <tbody id="tbody"></tbody>
+</table>
+
+</body>
+</html>
